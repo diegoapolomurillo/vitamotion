@@ -1,0 +1,569 @@
+<!-- VM-BUILD: PDF3-FROZEN -->
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaMotion — VM Athletics & Hybrid Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050505;
+      --grid-line: rgba(255, 255, 255, 0.045);
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #F9FAFB;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .vm-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Rivelazione scaglionata dei testi Hero allo scroll */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Marquee a 4 righe con direzioni alternate */
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 28s linear infinite;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 32s linear infinite;
+    }
+
+    /* Animazione trasformativa Logo Hero: da bianco puro ad acciaio rigato 3D */
+    .vm-hero-logo-stage {
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vm-hero-logo-3d {
+      position: relative;
+      width: min(220px, 56vw);
+      height: min(220px, 56vw);
+      transform-style: preserve-3d;
+      animation: vmLogoTransform3D 7s ease-in-out infinite;
+    }
+
+    .vm-hero-logo-3d svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Strati posteriori per l'estrusione 3D in acciaio */
+    .vm-layer-depth {
+      opacity: 0;
+      animation: vmDepthReveal 7s ease-in-out infinite;
+    }
+
+    /* Faccia frontale: transizione dal bianco puro al metallo rigato */
+    .vm-layer-white {
+      animation: vmWhiteToMetal 7s ease-in-out infinite;
+    }
+
+    .vm-layer-metal {
+      opacity: 0;
+      animation: vmMetalFadeIn 7s ease-in-out infinite;
+    }
+
+    @keyframes vmLogoTransform3D {
+      0%, 15% {
+        transform: rotateY(0deg) rotateX(0deg) scale(0.96);
+        filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.28));
+      }
+      45% {
+        transform: rotateY(-14deg) rotateX(7deg) scale(1.03);
+        filter: drop-shadow(0 18px 28px rgba(148, 163, 184, 0.32));
+      }
+      70% {
+        transform: rotateY(10deg) rotateX(4deg) scale(1.05);
+        filter: drop-shadow(0 22px 34px rgba(15, 23, 42, 0.85)) drop-shadow(0 0 16px rgba(226, 232, 240, 0.26));
+      }
+      88%, 100% {
+        transform: rotateY(0deg) rotateX(0deg) scale(1);
+        filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.22));
+      }
+    }
+
+    @keyframes vmDepthReveal {
+      0%, 18% { opacity: 0; transform: translate3d(0, 0, 0); }
+      45%, 82% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes vmWhiteToMetal {
+      0%, 20% { opacity: 1; }
+      55%, 82% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes vmMetalFadeIn {
+      0%, 20% { opacity: 0; }
+      55%, 82% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 1. Badge dinamico con bordo luminoso "radar" e testo a rotazione */
+    .vm-badge-glow {
+      position: relative;
+      overflow: hidden;
+    }
+    .vm-badge-glow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.75), rgba(255,255,255,0.08));
+      background-size: 200% 100%;
+      animation: vmBadgeBorderFlow 3.4s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    @keyframes vmBadgeBorderFlow {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .vm-slot-wrap {
+      display: inline-block;
+      height: 1.25em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .vm-slot-track {
+      display: flex;
+      flex-direction: column;
+      animation: vmSlotCycle 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .vm-slot-track span {
+      height: 1.25em;
+      line-height: 1.25em;
+      white-space: nowrap;
+      text-align: left;
+    }
+    @keyframes vmSlotCycle {
+      0%, 26% { transform: translateY(0%); }
+      33%, 59% { transform: translateY(-33.333%); }
+      66%, 92% { transform: translateY(-66.666%); }
+      100% { transform: translateY(0%); }
+    }
+
+    /* 2. Riflesso acciaio liquido sul titolo Hero */
+    .vm-steel-text {
+      background: linear-gradient(110deg, #e5e7eb 15%, #ffffff 38%, #64748b 50%, #f8fafc 64%, #e5e7eb 85%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: vmTextSheen 5.5s linear infinite;
+    }
+    @keyframes vmTextSheen {
+      0% { background-position: 220% center; }
+      100% { background-position: -220% center; }
+    }
+
+    /* 3. Pulsazione "respiro" sul pallino live del badge e countdown */
+    @keyframes vmPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .vm-pulse-dot {
+      animation: vmPulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* 4. Hover / bagliore pulito sulle card dell'Ecosistema */
+    .vm-card-interactive {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .vm-card-interactive:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-white antialiased selection:bg-white selection:text-black">
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-6xl mx-auto rounded-2xl border border-white/12 bg-[#09090B]/85 backdrop-blur-xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-2xl">
+      <a href="#hero" class="flex items-center gap-3 min-w-0">
+        <div class="leading-tight">
+          <div class="font-display text-sm sm:text-base font-semibold tracking-[0.18em] text-white whitespace-nowrap">
+            VITAMOTION
+          </div>
+          <div class="text-[9px] tracking-[0.26em] uppercase text-gray-400 whitespace-nowrap">
+            VM ATHLETICS
+          </div>
+        </div>
+      </a>
+
+      <a href="#ecosistema"
+         class="rounded-xl bg-gradient-to-b from-white to-gray-300 text-[#050505] font-semibold text-[11px] sm:text-xs tracking-[0.14em] uppercase px-4 py-2.5 whitespace-nowrap shadow hover:brightness-105 transition">
+        HYBRID GAMES
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="relative vm-grid-bg pt-10 sm:pt-14 pb-10 px-4">
+    <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+      <!-- LOGO VITAMOTION 3D: Transizione da Bianco a Metallo Rigato -->
+      <div class="vm-hero-logo-stage my-4 sm:my-7" aria-label="Logo VitaMotion 3D">
+        <div class="vm-hero-logo-3d">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VitaMotion">
+            <defs>
+              <!-- Forma esatta a 4 poligoni del PDF (proporzioni corrette della V superiore) -->
+              <g id="vm-pdf-exact">
+                <!-- 1. Triangolo rovesciato centrale in alto -->
+                <polygon points="39,2 61,2 50,18" />
+                <!-- 2. V centrale piena con spessore fedele al PDF -->
+                <polygon points="2,2 25,2 50,35 75,2 98,2 50,69" />
+                <!-- 3. Pilastro obliquo sinistro -->
+                <polygon points="2,14 31,55 31,98 2,68" />
+                <!-- 4. Pilastro obliquo destro -->
+                <polygon points="98,14 69,55 69,98 98,68" />
+              </g>
+
+              <!-- Pattern acciaio spazzolato / metallo rigato -->
+              <pattern id="vm-brushed-steel" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+                <rect width="12" height="12" fill="#94A3B8" />
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#F8FAFC" stroke-width="1.1" opacity="0.55" />
+                <line x1="2.4" y1="0" x2="2.4" y2="12" stroke="#334155" stroke-width="0.9" opacity="0.6" />
+                <line x1="5" y1="0" x2="5" y2="12" stroke="#E2E8F0" stroke-width="1.2" opacity="0.5" />
+                <line x1="8" y1="0" x2="8" y2="12" stroke="#1E293B" stroke-width="1.0" opacity="0.65" />
+                <line x1="10.2" y1="0" x2="10.2" y2="12" stroke="#CBD5E1" stroke-width="0.8" opacity="0.55" />
+              </pattern>
+
+              <!-- Gradiente speculare metallico animato -->
+              <linearGradient id="vm-steel-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#475569" stop-opacity="0.35" />
+                <stop offset="38%" stop-color="#F8FAFC" stop-opacity="0.65">
+                  <animate attributeName="offset" values="0.1;0.65;0.1" dur="3.6s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.85">
+                  <animate attributeName="offset" values="0.22;0.78;0.22" dur="3.6s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="72%" stop-color="#0F172A" stop-opacity="0.45">
+                  <animate attributeName="offset" values="0.42;0.95;0.42" dur="3.6s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="100%" stop-color="#1E293B" stop-opacity="0.5" />
+              </linearGradient>
+            </defs>
+
+            <!-- Strati posteriori 3D (estrusione acciaio) -->
+            <g class="vm-layer-depth">
+              <use href="#vm-pdf-exact" fill="#0F172A" transform="translate(-5, 6)" />
+              <use href="#vm-pdf-exact" fill="#1E293B" transform="translate(-4, 4.8)" />
+              <use href="#vm-pdf-exact" fill="#334155" transform="translate(-3, 3.6)" />
+              <use href="#vm-pdf-exact" fill="#475569" transform="translate(-2, 2.4)" />
+              <use href="#vm-pdf-exact" fill="#64748B" transform="translate(-1, 1.2)" />
+            </g>
+
+            <!-- Faccia frontale 1: Bianco puro iniziale -->
+            <use href="#vm-pdf-exact" fill="#FFFFFF" class="vm-layer-white" />
+
+            <!-- Faccia frontale 2: Metallo rigato / acciaio 3D + riflesso speculare -->
+            <g class="vm-layer-metal">
+              <use href="#vm-pdf-exact" fill="url(#vm-brushed-steel)" />
+              <use href="#vm-pdf-exact" fill="url(#vm-steel-sheen)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="hero-reveal is-visible text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-gray-300">
+        PREPARAZIONE IBRIDA &amp; CONDIZIONAMENTO
+      </p>
+      <p class="hero-reveal is-visible text-xs sm:text-sm text-gray-400 mt-1.5">
+        Forza, fiato e tecnica costruiti sessione dopo sessione.
+      </p>
+
+      <div class="hero-reveal vm-badge-glow mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[10px] tracking-[0.22em] uppercase text-gray-300">
+        <span class="vm-pulse-dot w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+        <span class="whitespace-nowrap">VITAMOTION •</span>
+        <span class="vm-slot-wrap text-white font-semibold">
+          <span class="vm-slot-track">
+            <span>HYBRID TRAINING</span>
+            <span>PER GLI HYBRID GAMES</span>
+            <span>DIVENTA VM ATHLETICS</span>
+          </span>
+        </span>
+      </div>
+
+      <h1 class="hero-reveal font-display text-4xl sm:text-6xl font-semibold tracking-[0.05em] text-white mt-6 leading-[1.06]">
+        <span class="vm-steel-text">COMPETI</span><br />CON TE STESSO.
+      </h1>
+
+      <p class="hero-reveal max-w-xl text-sm sm:text-base text-gray-400 mt-5 leading-relaxed">
+        Ci alleniamo insieme ogni settimana per arrivare pronti ai <strong class="text-white font-semibold">VM Hybrid Games</strong>:
+        sfide mensili di allenamento ibrido nate per superare i tuoi limiti insieme alla community.
+      </p>
+
+      <div class="hero-reveal mt-7 w-full max-w-sm flex flex-col gap-3">
+        <a href="#ecosistema"
+           class="rounded-xl bg-gradient-to-b from-white to-gray-300 text-[#050505] font-bold text-xs tracking-[0.18em] uppercase py-3.5 px-6 shadow-lg hover:brightness-105 transition">
+          SCOPRI I VM HYBRID GAMES
+        </a>
+        <a href="#community"
+           class="rounded-xl border border-white/15 bg-white/[0.03] text-gray-200 font-semibold text-xs tracking-[0.18em] uppercase py-3.5 px-6 hover:bg-white/[0.08] transition">
+          IL KIT DELL'ATLETA
+        </a>
+      </div>
+
+      <!-- Countdown Prossimo Evento -->
+      <div class="hero-reveal mt-8 w-full max-w-md rounded-2xl border border-white/12 bg-[#0A0A0C]/95 p-4 sm:p-5 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-gray-400">
+            <span class="vm-pulse-dot w-1.5 h-1.5 rounded-full bg-white"></span>
+            PROSSIMO EVENTO
+          </span>
+          <span class="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-white font-semibold whitespace-nowrap">
+            VM HYBRID GAMES #04
+          </span>
+        </div>
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="rounded-xl border border-white/10 bg-[#050505] py-3 px-2">
+            <div id="cd-days" class="text-xl sm:text-2xl font-bold text-white tabular-nums">18</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase text-gray-500 mt-1">GIORNI</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-[#050505] py-3 px-2">
+            <div id="cd-hours" class="text-xl sm:text-2xl font-bold text-white tabular-nums">05</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase text-gray-500 mt-1">ORE</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-[#050505] py-3 px-2">
+            <div id="cd-mins" class="text-xl sm:text-2xl font-bold text-white tabular-nums">58</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase text-gray-500 mt-1">MINUTI</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-[#050505] py-3 px-2">
+            <div id="cd-secs" class="text-xl sm:text-2xl font-bold text-white tabular-nums">22</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase text-gray-500 mt-1">SECONDI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Micro-percorso grafico dell'atleta -->
+      <div class="hero-reveal mt-8 w-full max-w-xl">
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+          <div class="rounded-xl border border-white/10 bg-white/[0.02] px-2 py-3">
+            <div class="text-[9px] tracking-[0.24em] uppercase text-gray-500">01</div>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white mt-0.5">Hybrid Training</div>
+            <div class="text-[9px] text-gray-400 mt-0.5">Ti prepari</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.02] px-2 py-3">
+            <div class="text-[9px] tracking-[0.24em] uppercase text-gray-500">02</div>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white mt-0.5">Hybrid Games</div>
+            <div class="text-[9px] text-gray-400 mt-0.5">Ti metti in gioco</div>
+          </div>
+          <div class="rounded-xl border border-white/15 bg-white/[0.05] px-2 py-3">
+            <div class="text-[9px] tracking-[0.24em] uppercase text-gray-400">03</div>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white mt-0.5">VM Athletics</div>
+            <div class="text-[9px] text-gray-300 mt-0.5">Lo diventi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE A 4 RIGHE INCROCIATE -->
+  <section class="py-10 bg-[#050505] border-y border-white/10 overflow-hidden space-y-3 select-none">
+    <div class="marquee-track-left">
+      <div class="flex items-center gap-8 px-4 text-xl sm:text-3xl font-display tracking-[0.22em] text-white whitespace-nowrap">
+        <span>← MENTALITÀ</span><span>•</span><span>FORZA</span><span>•</span><span>RESISTENZA</span><span>•</span><span>VM HYBRID GAMES</span><span>•</span>
+        <span>← MENTALITÀ</span><span>•</span><span>FORZA</span><span>•</span><span>RESISTENZA</span><span>•</span><span>VM HYBRID GAMES</span><span>•</span>
+      </div>
+    </div>
+    <div class="marquee-track-right">
+      <div class="flex items-center gap-8 px-4 text-xl sm:text-3xl font-display tracking-[0.22em] text-gray-400 whitespace-nowrap">
+        <span>DETERMINAZIONE →</span><span>✦</span><span>COSTANZA</span><span>✦</span><span>CONDIZIONAMENTO</span><span>✦</span><span>DETERMINAZIONE →</span><span>✦</span><span>COSTANZA</span><span>✦</span>
+      </div>
+    </div>
+    <div class="marquee-track-left">
+      <div class="flex items-center gap-8 px-4 text-xl sm:text-3xl font-display tracking-[0.22em] text-white whitespace-nowrap">
+        <span>← APPARTENENZA</span><span>•</span><span>SUPERA I LIMITI</span><span>•</span><span>VITAMOTION</span><span>•</span>
+        <span>← APPARTENENZA</span><span>•</span><span>SUPERA I LIMITI</span><span>•</span><span>VITAMOTION</span><span>•</span>
+      </div>
+    </div>
+    <div class="marquee-track-right">
+      <div class="flex items-center gap-8 px-4 text-xl sm:text-3xl font-display tracking-[0.22em] text-gray-400 whitespace-nowrap">
+        <span>PERFORMANCE →</span><span>✦</span><span>COMMUNITY</span><span>✦</span><span>HYBRID GAMES</span><span>✦</span>
+        <span>PERFORMANCE →</span><span>✦</span><span>COMMUNITY</span><span>✦</span><span>HYBRID GAMES</span><span>✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATORI COMMUNITY -->
+  <section id="community" class="py-16 px-4 bg-[#050505]">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+      <div class="rounded-2xl border border-white/10 bg-[#0A0A0C] p-6">
+        <div class="text-3xl sm:text-4xl font-bold text-white tabular-nums" data-counter="240" data-suffix="+">0</div>
+        <div class="text-[11px] tracking-[0.22em] uppercase text-gray-400 mt-2">ATLETI ATTIVI</div>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-[#0A0A0C] p-6">
+        <div class="text-3xl sm:text-4xl font-bold text-white tabular-nums" data-counter="16">0</div>
+        <div class="text-[11px] tracking-[0.22em] uppercase text-gray-400 mt-2">SESSIONI SETTIMANALI</div>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-[#0A0A0C] p-6">
+        <div class="text-3xl sm:text-4xl font-bold text-white tabular-nums" data-counter="12">0</div>
+        <div class="text-[11px] tracking-[0.22em] uppercase text-gray-400 mt-2">TAPPE HYBRID GAMES</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSISTEMA -->
+  <section id="ecosistema" class="py-16 sm:py-24 px-4 bg-[#050505] vm-grid-bg border-t border-white/10">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-[11px] tracking-[0.28em] uppercase text-gray-400 mb-2">L'ECOSISTEMA</p>
+      <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-[0.05em] text-white mb-12">
+        UN BRAND.<br />TRE PILASTRI.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+        <div class="vm-card-interactive rounded-2xl border border-white/12 bg-[#0A0A0C] p-6">
+          <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-gray-400 mb-3">
+            <span>01 / COMPETIZIONI</span>
+            <span class="rounded-full border border-white/15 px-2.5 py-0.5 text-white">MENSILE</span>
+          </div>
+          <h3 class="font-display text-xl text-white tracking-[0.06em]">VM HYBRID GAMES</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Sfide mensili basate su corsa alternata a stazioni di condizionamento funzionale: slitte, vogatore, burpee e wall balls.
+          </p>
+        </div>
+
+        <div class="vm-card-interactive rounded-2xl border border-white/12 bg-[#0A0A0C] p-6">
+          <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-gray-400 mb-3">
+            <span>02 / PREPARAZIONE</span>
+            <span class="rounded-full border border-white/15 px-2.5 py-0.5 text-white">SETTIMANALE</span>
+          </div>
+          <h3 class="font-display text-xl text-white tracking-[0.06em]">VM ATHLETICS</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Programmazione strutturata per aumentare forza funzionale, capacità aerobica e tenuta mentale sotto fatica.
+          </p>
+        </div>
+
+        <div class="vm-card-interactive rounded-2xl border border-white/12 bg-[#0A0A0C] p-6">
+          <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-gray-400 mb-3">
+            <span>03 / NUTRIZIONE</span>
+            <span class="rounded-full border border-white/15 px-2.5 py-0.5 text-white">FUEL</span>
+          </div>
+          <h3 class="font-display text-xl text-white tracking-[0.06em]">VM NUTRITION</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Protocolli pratici di idratazione, ricarica e recupero pensati per sostenere volume, intensità e costanza.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-gray-500">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span class="font-display tracking-[0.18em] text-gray-300">VITAMOTION.IT</span>
+      <span class="text-[11px] text-zinc-600">v1.4-pdf3-frozen</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Rivelazione testi Hero allo scroll
+      const heroReveals = document.querySelectorAll('.hero-reveal');
+
+      function updateHeroScroll() {
+        heroReveals.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateHeroScroll, { passive: true });
+      updateHeroScroll();
+
+      // Countdown live VM Hybrid Games #04
+      const targetDate = Date.now() + ((18 * 86400) + (5 * 3600) + (58 * 60) + 22) * 1000;
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetDate - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        if (cdDays) cdDays.textContent = String(d).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
+        if (cdMins) cdMins.textContent = String(m).padStart(2, '0');
+        if (cdSecs) cdSecs.textContent = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Contatori community animati da 0 all'ingresso
+      const counters = document.querySelectorAll('[data-counter]');
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.dataset.done === '1') return;
+          el.dataset.done = '1';
+          const target = Number(el.dataset.counter || 0);
+          const suffix = el.dataset.suffix || '';
+          const start = performance.now();
+          const duration = 1200;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            el.textContent = val + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.35 });
+      counters.forEach((c) => counterObserver.observe(c));
+    })();
+  </script>
+</body>
+</html>
