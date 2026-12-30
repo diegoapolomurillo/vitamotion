@@ -497,8 +497,13 @@
   </section>
 
   <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-gray-500">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
       <span class="font-display tracking-[0.18em] text-gray-300">VITAMOTION.IT</span>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px]">
+        <a href="#privacy" onclick="openCookiePrefs(); return false;" class="hover:text-white transition">Preferenze cookie</a>
+        <a href="/privacy.html" class="hover:text-white transition">Privacy Policy</a>
+        <a href="/cookie.html" class="hover:text-white transition">Cookie Policy</a>
+      </div>
       <span class="text-[11px] text-zinc-600">v1.4-pdf3-frozen</span>
     </div>
   </footer>
@@ -563,6 +568,175 @@
         });
       }, { threshold: 0.35 });
       counters.forEach((c) => counterObserver.observe(c));
+    })();
+  </script>
+  <!-- BANNER COOKIE VITAMOTION (stile dark/acciaio) -->
+  <div id="vm-cookie-banner"
+       class="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-5 hidden"
+       role="dialog" aria-modal="false" aria-labelledby="vm-cookie-title">
+    <div class="max-w-4xl mx-auto rounded-2xl border border-white/15 bg-[#09090B]/95 backdrop-blur-xl p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="vm-cookie-title" class="font-display text-sm sm:text-base tracking-[0.14em] text-white">
+            INFORMATIVA COOKIE
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-400 mt-2 leading-relaxed">
+            Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso, possiamo utilizzare anche cookie di
+            <strong class="text-gray-200 font-medium">statistica</strong> e <strong class="text-gray-200 font-medium">marketing</strong>
+            per migliorare i contenuti e le iniziative dei VM Hybrid Games. Chiudendo con la <strong class="text-white">X</strong> continui solo con i cookie tecnici.
+          </p>
+        </div>
+        <button type="button" id="vm-cookie-close" aria-label="Chiudi e rifiuta cookie non necessari"
+                class="shrink-0 rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] text-gray-300 hover:text-white w-8 h-8 flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <button type="button" id="vm-cookie-customize"
+                class="text-xs tracking-[0.12em] uppercase text-gray-300 hover:text-white underline underline-offset-4 text-left transition">
+          Personalizza scelte
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5 sm:flex sm:items-center">
+          <button type="button" id="vm-cookie-reject"
+                  class="rounded-xl border border-white/25 bg-[#141418] hover:bg-white/10 text-white font-semibold text-xs tracking-[0.12em] uppercase py-2.5 px-5 transition">
+            Rifiuta tutto
+          </button>
+          <button type="button" id="vm-cookie-accept"
+                  class="rounded-xl border border-white/25 bg-white hover:bg-gray-200 text-[#050505] font-semibold text-xs tracking-[0.12em] uppercase py-2.5 px-5 transition">
+            Accetta tutti
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE PREFERENZE GRANULARI -->
+  <div id="vm-cookie-modal"
+       class="fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+       role="dialog" aria-modal="true" aria-labelledby="vm-cookie-modal-title">
+    <div class="w-full max-w-lg rounded-2xl border border-white/15 bg-[#0A0A0C] p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <h3 id="vm-cookie-modal-title" class="font-display text-base tracking-[0.14em] text-white">
+          PREFERENZE COOKIE
+        </h3>
+        <button type="button" id="vm-cookie-modal-close" aria-label="Chiudi preferenze"
+                class="rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] text-gray-300 w-8 h-8 flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Tecnici -->
+        <div class="rounded-xl border border-white/10 bg-[#050505] p-4 flex items-start justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold tracking-[0.12em] uppercase text-white">Cookie tecnici</div>
+            <p class="text-xs text-gray-400 mt-1">Sempre attivi. Necessari per il corretto funzionamento del sito e per salvare le tue preferenze.</p>
+          </div>
+          <span class="shrink-0 text-[10px] tracking-[0.16em] uppercase text-gray-300 border border-white/15 rounded-full px-2.5 py-1">
+            Attivi
+          </span>
+        </div>
+
+        <!-- Statistica -->
+        <label class="rounded-xl border border-white/10 bg-[#050505] p-4 flex items-start justify-between gap-4 cursor-pointer">
+          <div>
+            <div class="text-xs font-semibold tracking-[0.12em] uppercase text-white">Statistica</div>
+            <p class="text-xs text-gray-400 mt-1">Ci aiutano a capire in modo aggregato quali sezioni del sito sono più utili.</p>
+          </div>
+          <input type="checkbox" id="vm-pref-analytics" class="mt-1 h-4 w-4 accent-white cursor-pointer" />
+        </label>
+
+        <!-- Marketing -->
+        <label class="rounded-xl border border-white/10 bg-[#050505] p-4 flex items-start justify-between gap-4 cursor-pointer">
+          <div>
+            <div class="text-xs font-semibold tracking-[0.12em] uppercase text-white">Marketing</div>
+            <p class="text-xs text-gray-400 mt-1">Usati solo se attivi per misurare campagne e comunicazioni sui VM Hybrid Games.</p>
+          </div>
+          <input type="checkbox" id="vm-pref-marketing" class="mt-1 h-4 w-4 accent-white cursor-pointer" />
+        </label>
+      </div>
+
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" id="vm-cookie-save-reject"
+                class="rounded-xl border border-white/25 bg-[#141418] hover:bg-white/10 text-white font-semibold text-xs tracking-[0.12em] uppercase py-2.5 px-4 transition">
+          Rifiuta tutto
+        </button>
+        <button type="button" id="vm-cookie-save"
+                class="rounded-xl border border-white/25 bg-white hover:bg-gray-200 text-[#050505] font-semibold text-xs tracking-[0.12em] uppercase py-2.5 px-4 transition">
+          Salva scelte
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'vm_cookie_consent_v1';
+      const SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
+
+      const banner = document.getElementById('vm-cookie-banner');
+      const modal = document.getElementById('vm-cookie-modal');
+      const cbAnalytics = document.getElementById('vm-pref-analytics');
+      const cbMarketing = document.getElementById('vm-pref-marketing');
+
+      function readConsent() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          if (!data || !data.timestamp) return null;
+          if (Date.now() - data.timestamp > SIX_MONTHS_MS) return null;
+          return data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveConsent(analytics, marketing) {
+        const payload = {
+          necessary: true,
+          analytics: !!analytics,
+          marketing: !!marketing,
+          timestamp: Date.now()
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+        banner.classList.add('hidden');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        // Punto di aggancio per eventuali script futuri (es. Analytics / Pixel)
+        window.dispatchEvent(new CustomEvent('vm:cookie-consent', { detail: payload }));
+      }
+
+      window.openCookiePrefs = function () {
+        const current = readConsent();
+        cbAnalytics.checked = current ? !!current.analytics : false;
+        cbMarketing.checked = current ? !!current.marketing : false;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // Mostra il banner solo se non esiste un consenso valido (ultimi 6 mesi)
+      if (!readConsent()) {
+        banner.classList.remove('hidden');
+      }
+
+      document.getElementById('vm-cookie-accept').addEventListener('click', () => saveConsent(true, true));
+      document.getElementById('vm-cookie-reject').addEventListener('click', () => saveConsent(false, false));
+      document.getElementById('vm-cookie-close').addEventListener('click', () => saveConsent(false, false));
+      document.getElementById('vm-cookie-customize').addEventListener('click', window.openCookiePrefs);
+      document.getElementById('vm-cookie-modal-close').addEventListener('click', closeModal);
+      document.getElementById('vm-cookie-save-reject').addEventListener('click', () => saveConsent(false, false));
+      document.getElementById('vm-cookie-save').addEventListener('click', () => saveConsent(cbAnalytics.checked, cbMarketing.checked));
     })();
   </script>
 </body>
